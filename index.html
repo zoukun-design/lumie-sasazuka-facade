@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>ルミークアン笹塚 外装シミュレーション</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="view"></div>
+<div id="loading"><div class="spin"></div><p>モデルを読み込んでいます…</p></div>
+
+<header id="brand">
+  <h1>ルミークアン笹塚</h1>
+  <p>外装シミュレーション</p>
+</header>
+
+<aside id="panel" aria-label="仕様を選ぶ">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="phead">
+    <h2>仕様を選ぶ</h2>
+    <button id="panelClose" type="button" class="icon" aria-label="パネルをたたむ">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="wall" aria-selected="true">外壁</button>
+    <button class="tab" role="tab" data-tab="cano" aria-selected="false">庇</button>
+    <button class="tab" role="tab" data-tab="win" aria-selected="false">窓まわり</button>
+    <button class="tab" role="tab" data-tab="fav" aria-selected="false">お気に入り</button>
+  </div>
+
+  <div class="pane" data-pane="wall">
+    <p class="lead">カラーモルタル仕上げ</p>
+    <div class="grp">
+      <h3>全面</h3>
+      <div class="opts" data-key="mFull"></div>
+    </div>
+    <div id="grpParts">
+      <p class="note" id="fullNote" hidden>全面を塗っている間は、部位ごとには選べません。</p>
+      <div class="grp">
+        <h3>タイルの部分</h3>
+        <div class="opts" data-key="mTile"></div>
+      </div>
+      <div class="grp">
+        <h3>打放し（RC）の部分</h3>
+        <div class="opts" data-key="mRc"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" data-pane="cano" hidden>
+    <div class="grp" id="grpUp">
+      <div class="gh"><h3>2〜4F 窓上の庇</h3><button class="tg" type="button" role="switch" data-key="caUp" aria-label="2〜4F 窓上の庇"></button></div>
+      <div class="body">
+        <p class="cap">種類</p><div class="opts cards" data-key="ctUp"></div>
+        <p class="cap">色</p><div class="opts" data-key="ccUp"></div>
+      </div>
+    </div>
+    <div class="grp" id="grp1F">
+      <div class="gh"><h3>1F の庇</h3><button class="tg" type="button" role="switch" data-key="ca1F" aria-label="1F の庇"></button></div>
+      <div class="body">
+        <p class="cap">種類</p><div class="opts cards" data-key="ct1F"></div>
+        <p class="cap">色</p><div class="opts" data-key="cc1F"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" data-pane="win" hidden>
+    <div class="grp">
+      <h3>サッシの色</h3>
+      <div class="opts" data-key="sash"></div>    </div>
+    <div class="grp">
+      <div class="gh"><h3>ガラスブロック</h3><button class="tg" type="button" role="switch" data-key="gb" aria-label="ガラスブロック"></button></div>
+    </div>
+    <div class="grp" id="grpWb">
+      <div class="gh"><h3>ウィンドウボックス</h3><button class="tg" type="button" role="switch" data-key="wb" aria-label="ウィンドウボックス"></button></div>
+      <div class="body"><p class="cap">素材</p><div class="opts" data-key="wbc"></div></div>
+    </div>
+  </div>
+
+  <div class="pane" data-pane="fav" hidden>
+    <!-- 受け取ったリンクで開いたとき：送られてきた一覧（見るだけ） -->
+    <div id="favRecv" hidden>
+      <p class="lead">共有されたお気に入り <span id="favRecvN"></span></p>
+      <ol class="favs" id="favRecvList"></ol>
+      <div class="favacts">
+        <button type="button" class="btn" id="favRecvClose">自分の一覧に戻る</button>
+      </div>
+    </div>
+    <!-- 自分のお気に入り（この端末のブラウザに保存） -->
+    <div id="favMine">
+      <p class="lead">気に入った組み合わせを登録し、まとめて担当者へ共有できます。</p>
+      <button type="button" class="btn primary wide" id="favAdd">＋ 今の組み合わせを登録</button>
+      <ol class="favs" id="favList"></ol>
+      <p class="empty" id="favEmpty">まだ登録がありません。</p>
+      <div class="favacts" id="favShareBox" hidden>
+        <button type="button" class="btn primary wide" id="favShare">一覧をまとめて共有（リンクをコピー）</button>
+        <p class="sub">リンクを担当者へメール等で送ってください。登録はこの端末のブラウザに保存されます。</p>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<nav id="bar" aria-label="表示">
+  <button id="panelOpen" type="button" class="pill main on" aria-expanded="true">仕様を選ぶ<em hidden></em></button>
+  <div id="views" class="segbar">
+    <button type="button" data-view="persp" class="on">斜め</button>
+    <button type="button" data-view="front">正面</button>
+    <button type="button" data-view="up">見上げ</button>  </div>
+  <button id="compare" type="button" class="pill" title="押している間だけ、改修前（既存）の姿を表示します"><span class="lg">既存と</span>比べる</button>
+  <div class="acts">
+    <button id="reset" type="button" class="icon" title="既存に戻す" aria-label="既存に戻す">
+      <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg></button>
+    <button id="shot" type="button" class="icon" title="画像を保存" aria-label="画像を保存">
+      <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+    <button id="star" type="button" class="icon" title="お気に入りに登録" aria-label="お気に入りに登録">
+      <svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></button>
+  </div>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
